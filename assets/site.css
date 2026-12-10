@@ -1,0 +1,232 @@
+/* Annalog website: the menu, the investor access form and the privacy notice.
+   Plain CSS, no web fonts, no third-party anything. */
+
+:root {
+  --page-pad: clamp(16px, 4vw, 48px);
+  --content-max: 920px;
+  --ink: #111;
+  --muted: #555;
+  --line: #d8d8d8;
+  --accent: #cd6852;      /* Annalog orange: for rules and hovers, not for small text */
+  --error: #a3361f;
+}
+
+* { box-sizing: border-box; }
+
+body {
+  font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif;
+  margin: 0;
+  line-height: 1.6;
+  color: var(--ink);
+  background: #fff;
+}
+
+a { color: var(--ink); text-decoration-thickness: 1px; text-underline-offset: 3px; }
+a:hover, a:focus-visible { color: var(--accent); }
+:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+
+.visually-hidden {
+  position: absolute; width: 1px; height: 1px; overflow: hidden;
+  clip: rect(0 0 0 0); clip-path: inset(50%); white-space: nowrap;
+}
+
+/* ---- Header and menu ---- */
+
+.site-header {
+  position: relative;
+  max-width: calc(720px + 2 * var(--page-pad));   /* lines up with the text column */
+  margin: 0 auto;
+  padding: 18px var(--page-pad) 0;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  min-height: 64px;
+}
+
+.site-logo { display: block; line-height: 0; }
+.site-logo img { height: 26px; width: auto; }
+
+.menu-button {
+  display: none;              /* shown only when the script has loaded (below) */
+  margin-left: auto;
+  width: 44px;
+  height: 44px;
+  border: 1px solid var(--line);
+  border-radius: 2px;
+  background: #fff;
+  cursor: pointer;
+  align-items: center;
+  justify-content: center;
+}
+.menu-button:hover { border-color: var(--ink); }
+
+.menu-icon,
+.menu-icon::before,
+.menu-icon::after {
+  display: block;
+  width: 18px;
+  height: 2px;
+  background: var(--ink);
+  transition: transform 0.15s ease, opacity 0.15s ease;
+}
+.menu-icon { position: relative; }
+.menu-icon::before, .menu-icon::after { content: ""; position: absolute; left: 0; }
+.menu-icon::before { top: -6px; }
+.menu-icon::after { top: 6px; }
+
+.menu-button[aria-expanded="true"] .menu-icon { background: transparent; }
+.menu-button[aria-expanded="true"] .menu-icon::before { transform: translateY(6px) rotate(45deg); }
+.menu-button[aria-expanded="true"] .menu-icon::after { transform: translateY(-6px) rotate(-45deg); }
+
+/* Without the script the links simply sit in the header */
+.site-menu { margin-left: auto; }
+.site-menu ul { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 4px 20px; }
+.site-menu a { text-decoration: none; font-size: 15px; }
+.site-menu a[aria-current="page"] { text-decoration: underline; }
+
+.js .menu-button { display: inline-flex; }
+.js .site-menu {
+  display: none;
+  position: absolute;
+  top: calc(100% + 6px);
+  right: var(--page-pad);
+  z-index: 10;
+  min-width: 220px;
+  background: #fff;
+  border: 1px solid var(--line);
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.08);
+}
+.js .site-menu.is-open { display: block; }
+.js .site-menu ul { display: block; padding: 6px 0; }
+.js .site-menu a { display: block; padding: 10px 18px; font-size: 16px; }
+.js .site-menu a:hover, .js .site-menu a:focus-visible { background: #f4f4f4; }
+.js .site-menu .menu-signin { border-top: 1px solid var(--line); margin-top: 6px; padding-top: 6px; }
+
+/* ---- Page body ---- */
+
+.wrap {
+  max-width: var(--content-max);
+  margin: 0 auto;
+  padding: var(--page-pad);
+}
+.content { max-width: 720px; margin: 0 auto; }
+
+.eyebrow {
+  font-size: 13px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--muted);
+  margin: 24px 0 8px;
+}
+
+.page-title {
+  font-size: clamp(30px, 4vw, 48px);
+  line-height: 1.1;
+  margin: 0 0 20px;
+  letter-spacing: -0.01em;
+}
+
+.lead { font-size: clamp(17px, 1.4vw, 20px); margin: 0 0 14px; }
+.content p { font-size: clamp(16px, 1.2vw, 18px); margin: 0 0 14px; }
+
+.rule { border: 0; border-top: 2px solid var(--accent); width: 56px; margin: 28px 0; }
+
+.signin-line { margin-top: 18px; }
+.text-link { font-weight: 600; }
+
+/* ---- Investor access form ---- */
+
+.investor-form { margin: 40px 0 24px; padding-top: 28px; border-top: 1px solid var(--line); }
+.investor-form__title {
+  font-size: 14px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  margin: 0 0 20px;
+}
+.investor-form__field { margin: 0 0 20px; }
+.investor-form__label { display: block; font-weight: 600; font-size: 15px; margin: 0 0 6px; }
+.investor-form__input,
+.investor-form__textarea {
+  display: block;
+  width: 100%;
+  font: inherit;
+  font-size: 16px;
+  color: var(--ink);
+  padding: 10px 12px;
+  border: 1px solid #b5b5b5;
+  border-radius: 2px;
+  background: #fff;
+}
+.investor-form__input:focus,
+.investor-form__textarea:focus { border-color: var(--ink); outline: 2px solid var(--accent); outline-offset: 1px; }
+.investor-form__textarea { min-height: 150px; resize: vertical; overflow-y: hidden; }
+.investor-form__meta {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  font-size: 13px;
+  color: var(--muted);
+  margin-top: 6px;
+}
+.investor-form .investor-form__meta p { font-size: 13px; margin: 0; }
+.investor-form__count.is-over { color: var(--error); font-weight: 600; }
+.investor-form .investor-form__error { color: var(--error); font-size: 14px; margin: 6px 0 0; }
+.investor-form__field.has-error .investor-form__input,
+.investor-form__field.has-error .investor-form__textarea { border-color: var(--error); }
+
+/* The honeypot: off screen rather than display:none, which some bots skip */
+.investor-form__trap { position: absolute; left: -10000px; width: 1px; height: 1px; overflow: hidden; }
+
+.investor-form__submit {
+  font: inherit;
+  font-size: 16px;
+  font-weight: 600;
+  color: #fff;
+  background: var(--ink);
+  border: 1px solid var(--ink);
+  border-radius: 2px;
+  padding: 12px 22px;
+  cursor: pointer;
+}
+.investor-form__submit:hover, .investor-form__submit:focus-visible { background: var(--accent); border-color: var(--accent); }
+.investor-form__submit:disabled { opacity: 0.6; cursor: wait; }
+
+.investor-form .investor-form__privacy { font-size: 14px; color: var(--muted); margin: 18px 0 0; }
+.investor-form__status {
+  margin-top: 18px;
+  padding: 12px 14px;
+  border-left: 3px solid var(--accent);
+  background: #f6f6f6;
+  font-size: 16px;
+}
+
+/* ---- Privacy notice ---- */
+
+.policy h2 { font-size: 20px; margin: 32px 0 8px; }
+.policy h3 { font-size: 16px; margin: 20px 0 6px; }
+.policy ul { margin: 0 0 14px; padding-left: 22px; }
+.policy li { margin: 0 0 4px; }
+.policy .updated { color: var(--muted); font-size: 14px; }
+
+/* ---- Footer ---- */
+
+.site-footer {
+  max-width: calc(720px + 2 * var(--page-pad));
+  margin: 48px auto 0;
+  padding: 20px var(--page-pad) 40px;
+  font-size: 13px;
+  color: var(--muted);
+}
+.site-footer .content { max-width: none; border-top: 1px solid var(--line); padding-top: 16px; }
+.site-footer p { margin: 0; }
+.site-footer a { color: var(--muted); }
+
+@media (prefers-reduced-motion: reduce) {
+  .menu-icon, .menu-icon::before, .menu-icon::after { transition: none; }
+}
+
+/* ---- Home page logo (as before) ---- */
+
+.logo-card { margin-top: clamp(28px, 5vh, 48px); margin-bottom: 22px; }
+.logo { display: block; width: 100%; height: auto; max-height: 55vh; object-fit: contain; }

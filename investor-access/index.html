@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>Investor access | Annalog Ltd</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Request access to Annalog’s private investor data room.">
+  <link rel="stylesheet" href="/assets/site.css">
+  <script src="/assets/site.js" defer></script>
+</head>
+
+<body>
+  <header class="site-header">
+    <a class="site-logo" href="/"><img src="/logo.png" alt="Annalog home" width="95" height="26"></a>
+    <button class="menu-button" type="button" data-menu-button aria-expanded="false" aria-controls="site-menu">
+      <span class="menu-icon" aria-hidden="true"></span><span class="visually-hidden">Menu</span>
+    </button>
+    <nav id="site-menu" class="site-menu" aria-label="Main">
+      <ul>
+        <li><a href="/">Home</a></li>
+        <li><a href="/investor-access/" aria-current="page">Investor access</a></li>
+        <li><a href="/privacy/">Privacy</a></li>
+        <li class="menu-signin"><a href="https://datarooms.fair-raise.com/annalog">Investor sign in</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main class="wrap">
+    <div class="content">
+
+      <p class="eyebrow">Investors</p>
+      <h1 class="page-title">Investor access</h1>
+
+      <p class="lead">
+        Annalog’s investor material is held in a private data room: the investment memorandum,
+        the technical work, the intellectual property and the company filings.
+      </p>
+      <p>
+        Complete the short form and we’ll review your request. Once it’s approved, we’ll send you
+        a secure invitation with everything you need to open the data room.
+      </p>
+
+      <p class="signin-line">
+        Already have access? <a class="text-link" href="https://datarooms.fair-raise.com/annalog">Sign in &gt;</a>
+      </p>
+
+      <section class="investor-form" data-investor-form data-page-context="/investor-access/"
+               data-privacy-version="1.0" data-max-words="500"
+               data-endpoint="https://datarooms.fair-raise.com/api/access-requests/annalog" data-live="1"
+               aria-labelledby="investor-form-title">
+        <h2 id="investor-form-title" class="investor-form__title">Request access</h2>
+        <form class="investor-form__form" novalidate>
+
+          <div class="investor-form__field">
+            <label class="investor-form__label" for="investor-name">Full name</label>
+            <input class="investor-form__input" id="investor-name" name="name" type="text" autocomplete="name"
+                   required maxlength="120" aria-describedby="investor-name-error">
+            <p class="investor-form__error" id="investor-name-error" data-error-for="name" hidden></p>
+          </div>
+
+          <div class="investor-form__field">
+            <label class="investor-form__label" for="investor-email">Work email</label>
+            <input class="investor-form__input" id="investor-email" name="email" type="email" autocomplete="email"
+                   required maxlength="254" aria-describedby="investor-email-error">
+            <p class="investor-form__error" id="investor-email-error" data-error-for="email" hidden></p>
+          </div>
+
+          <div class="investor-form__field">
+            <label class="investor-form__label" for="investor-organisation">Organisation</label>
+            <input class="investor-form__input" id="investor-organisation" name="organisation" type="text"
+                   autocomplete="organization" required maxlength="160" aria-describedby="investor-organisation-error">
+            <p class="investor-form__error" id="investor-organisation-error" data-error-for="organisation" hidden></p>
+          </div>
+
+          <div class="investor-form__field">
+            <label class="investor-form__label" for="investor-role">Role (optional)</label>
+            <input class="investor-form__input" id="investor-role" name="role" type="text"
+                   autocomplete="organization-title" maxlength="120" aria-describedby="investor-role-error">
+            <p class="investor-form__error" id="investor-role-error" data-error-for="role" hidden></p>
+          </div>
+
+          <div class="investor-form__field">
+            <label class="investor-form__label" for="investor-reason">Reason for requesting access</label>
+            <textarea class="investor-form__textarea" id="investor-reason" name="message" rows="6" required
+                      maxlength="4000" aria-describedby="investor-reason-hint investor-word-count investor-reason-error"></textarea>
+            <div class="investor-form__meta">
+              <p class="investor-form__hint" id="investor-reason-hint">Expands as you type · Maximum 500 words</p>
+              <p class="investor-form__count" id="investor-word-count" data-word-count aria-live="polite">0 / 500 words</p>
+            </div>
+            <p class="investor-form__error" id="investor-reason-error" data-error-for="message" hidden></p>
+          </div>
+
+          <div class="investor-form__trap" aria-hidden="true">
+            <label for="investor-website">Leave this empty</label>
+            <input id="investor-website" name="website" type="text" tabindex="-1" autocomplete="off">
+          </div>
+
+          <div class="investor-form__actions">
+            <button class="investor-form__submit" type="submit" data-submit>Request access &gt;</button>
+          </div>
+
+          <p class="investor-form__privacy">
+            Your details will be used to respond to this request. Access requests are sent to and stored
+            by Fair Raise on Annalog’s behalf, to assess and respond to them.
+            <a href="/privacy/">Read our privacy notice.</a>
+          </p>
+
+          <div class="investor-form__status" data-status role="status" aria-live="polite" hidden></div>
+        </form>
+      </section>
+
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="content">
+      <p>Annalog Ltd. Registered in England and Wales, company number 16867984. <a href="/privacy/">Privacy notice</a></p>
+    </div>
+  </footer>
+</body>
+
+</html>

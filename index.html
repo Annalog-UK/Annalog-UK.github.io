@@ -4,60 +4,26 @@
   <meta charset="utf-8">
   <title>Annalog Ltd</title>
   <meta name="viewport" content="width=device-width, initial-scale=1">
-
-  <style>
-    :root {
-      --page-pad: clamp(16px, 4vw, 48px);
-      --content-max: 920px;
-    }
-
-    body {
-      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif;
-      margin: 0;
-      line-height: 1.6;
-      color: #111;
-      background: #fff;
-    }
-
-    .wrap {
-      max-width: var(--content-max);
-      margin: 0 auto;
-      padding: var(--page-pad);
-    }
-
-    .content {
-      max-width: 720px;     /* controls text line length */
-      margin: 0 auto;
-    }
-
-    /* Logo area: padded container so the logo image (which is edge-to-edge) doesn't touch the browser edge */
-    .logo-card {
-      margin-top: clamp(44px, 6vh, 64px);
-      margin-bottom: 22px; /* keep your existing spacing */
-    }
-
-    .logo {
-      display: block;
-      width: 100%;
-      height: auto;
-      /* Keep it large but not ridiculous on big monitors */
-      max-height: 55vh;
-      object-fit: contain;
-    }
-
-    h1 {
-      font-size: clamp(28px, 3.2vw, 44px);
-      margin: 22px 0 10px;
-    }
-
-    p {
-      font-size: clamp(16px, 1.2vw, 18px);
-      margin: 0 0 14px;
-    }
-  </style>
+  <meta name="description" content="Annalog Ltd is a UK-based research and engineering company developing ultra-low-energy analogue computing systems.">
+  <link rel="stylesheet" href="/assets/site.css">
+  <script src="/assets/site.js" defer></script>
 </head>
 
 <body>
+  <header class="site-header">
+    <button class="menu-button" type="button" data-menu-button aria-expanded="false" aria-controls="site-menu">
+      <span class="menu-icon" aria-hidden="true"></span><span class="visually-hidden">Menu</span>
+    </button>
+    <nav id="site-menu" class="site-menu" aria-label="Main">
+      <ul>
+        <li><a href="/" aria-current="page">Home</a></li>
+        <li><a href="/investor-access/">Investor access</a></li>
+        <li><a href="/privacy/">Privacy</a></li>
+        <li class="menu-signin"><a href="https://datarooms.fair-raise.com/annalog">Investor sign in</a></li>
+      </ul>
+    </nav>
+  </header>
+
   <main class="wrap">
     <div class="content">
 
@@ -76,11 +42,21 @@
       </p>
 
       <p>
+        Investors can <a href="/investor-access/">request access to our data room</a>.
+      </p>
+
+      <p>
         Contact: hello&nbsp;@&nbsp;annalog.uk
       </p>
 
     </div>
   </main>
+
+  <footer class="site-footer">
+    <div class="content">
+      <p>Annalog Ltd. Registered in England and Wales, company number 16867984. <a href="/privacy/">Privacy notice</a></p>
+    </div>
+  </footer>
 </body>
 
 </html>
